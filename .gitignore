@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Environment secrets (NEVER commit these!)
+.env
+.env.local
+.env*.local
+
+# Build outputs
+.next/
+out/
+dist/
+
+# Local uploaded files (Day 1 dev storage)
+backend/uploads/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
