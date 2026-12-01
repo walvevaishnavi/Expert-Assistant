@@ -20,3 +20,10 @@ backend/uploads/
 # OS & editor files
 .DS_Store
 Thumbs.db
+
+# Backend
+backend/.venv/
+backend/.env
+backend/uploads/
+__pycache__/
+*.pyc
