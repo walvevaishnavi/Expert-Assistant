@@ -1,12 +1,13 @@
 from datetime import datetime
 from typing import Literal, Optional
 from pydantic import BaseModel, Field
+from app.schemas.input import StrictInput
 
 TaskStatus = Literal["todo", "in_progress", "done"]
 TaskPriority = Literal["low", "medium", "high"]
 
 
-class TaskCreate(BaseModel):
+class TaskCreate(StrictInput):
     title: str = Field(..., min_length=1, max_length=160)
     description: Optional[str] = Field(default=None, max_length=2000)
     status: TaskStatus = "todo"
@@ -15,7 +16,7 @@ class TaskCreate(BaseModel):
     category_id: Optional[str] = None
 
 
-class TaskUpdate(BaseModel):
+class TaskUpdate(StrictInput):
     title: Optional[str] = Field(default=None, min_length=1, max_length=160)
     description: Optional[str] = Field(default=None, max_length=2000)
     status: Optional[TaskStatus] = None

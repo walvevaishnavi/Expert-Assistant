@@ -43,6 +43,15 @@ export interface CalendarEvent {
     created_at: string;
 }
 
+export interface Category {
+    id: string;
+    name: string;
+    color?: string | null;
+    owner_id: string;
+    created_at: string;
+    updated_at: string;
+}
+
 export interface WorkspacePreferences {
     theme: "light" | "dark" | "system";
     compact_mode: boolean;
@@ -55,7 +64,31 @@ export interface UploadedDocument {
     filename: string;
     content_type: string;
     size_bytes: number;
+    storage_provider: "local";
+    storage_key: string;
     status: "uploaded" | "indexed";
     owner_id: string;
     created_at: string;
+}
+
+export interface ConversationMessage {
+    id: string;
+    role: "user" | "assistant";
+    content: string;
+    document_id: string | null;
+    attachment_filename: string | null;
+    created_at: string;
+}
+
+export interface ConversationSummary {
+    id: string;
+    title: string;
+    owner_id: string;
+    created_at: string;
+    updated_at: string;
+    message_count: number;
+}
+
+export interface Conversation extends ConversationSummary {
+    messages: ConversationMessage[];
 }
